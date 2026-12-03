@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>DZ AI — Personal Assistant</title>
+<style>
+:root{--bg:#080808;--panel:#121212;--panel2:#191713;--gold:#d8ad52;--gold2:#f4d58a;--muted:#a9a39a;--line:#3a3020}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#332510 0,#111 34%,#080808 70%);color:#f7f2e8;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+.app{max-width:760px;margin:auto;padding:18px 15px 34px}
+header{display:flex;align-items:center;justify-content:space-between;padding:8px 2px 18px}
+.brand{font-size:25px;font-weight:900;letter-spacing:2px;color:var(--gold2)}.brand span{color:#fff}
+.status{font-size:11px;color:#b9ad95;border:1px solid var(--line);padding:7px 10px;border-radius:20px}
+.hero{text-align:center;padding:16px 10px 22px}
+.orb{width:124px;height:124px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#33250d 0,#17120a 53%,#080808 70%);border:1px solid #9e7832;box-shadow:0 0 35px #b17d2538,inset 0 0 25px #d6a33b2b}
+.orb b{font-size:37px;letter-spacing:-3px;color:var(--gold2);text-shadow:0 0 18px #d8ad52}
+h1{margin:5px 0;font-size:29px;letter-spacing:1px} .tag{color:var(--muted);font-size:13px}
+.pills{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.pill{font-size:11px;border:1px solid var(--line);border-radius:20px;padding:6px 10px;color:#dfc58e}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:16px 0}
+.tile{background:linear-gradient(145deg,#191713,#101010);border:1px solid #332a1b;border-radius:15px;padding:15px;text-align:left;color:#f6eddb;min-height:93px;cursor:pointer}
+.tile:active,.send:active,.mic:active{transform:scale(.98)}
+.tile .ico{font-size:22px}.tile strong{display:block;margin-top:7px;font-size:14px}.tile small{color:var(--muted);font-size:11px}
+.chatbox{border:1px solid #3a3020;background:#101010;border-radius:18px;overflow:hidden;margin-top:14px}
+.chathead{padding:13px 15px;border-bottom:1px solid #302718;display:flex;justify-content:space-between;color:var(--gold2);font-weight:700;font-size:14px}
+.messages{height:230px;overflow:auto;padding:13px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;padding:10px 12px;border-radius:13px;font-size:13px;line-height:1.5;white-space:pre-wrap}
+.bot{align-self:flex-start;background:#211b10;border:1px solid #4a3920}.user{align-self:flex-end;background:#3a2b12;border:1px solid #755621}
+.controls{display:flex;gap:8px;padding:11px;border-top:1px solid #302718}
+input{min-width:0;flex:1;background:#080808;color:#fff;border:1px solid #44361f;border-radius:12px;padding:12px;font-size:14px;outline:none}
+button{font:inherit;cursor:pointer}.send,.mic{border:0;border-radius:12px;padding:0 15px;background:linear-gradient(135deg,#f0cf83,#a97825);color:#17110a;font-weight:800}
+.mic{width:46px;padding:0;font-size:18px}
+.note{font-size:11px;color:#928b7e;line-height:1.5;margin:12px 3px}
+footer{text-align:center;color:#70695e;font-size:11px;padding:18px 0}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}.hero{padding-top:25px}.messages{height:270px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand">DZ <span>AI</span></div><div class="status">● PERSONAL ASSISTANT</div></header>
+<section class="hero">
+  <div class="orb"><b>DZ</b></div>
+  <h1>DZ AI</h1><div class="tag">Your Personal AI Assistant</div>
+  <div class="pills"><span class="pill">BLACK & GOLD</span><span class="pill">HINDI + ENGLISH</span><span class="pill">VOICE READY</span></div>
+</section>
+<div style="display:flex;justify-content:center;margin:4px 0 16px">
+  <a href="https://chatgpt.com/" target="_blank" rel="noopener"
+     style="display:inline-block;text-decoration:none;text-align:center;
+     padding:12px 22px;border-radius:14px;font-weight:800;color:#17110a;
+     background:linear-gradient(135deg,#f0cf83,#a97825);
+     box-shadow:0 0 22px #b17d2530">
+     ✦ OPEN MY AI BRAIN
+  </a>
+</div>
+<div class="grid">
+  <button class="tile" data-prompt="Mujhe ek AI photo prompt banakar do."><span class="ico">🎨</span><strong>AI Photo</strong><small>Photo ideas & prompts</small></button>
+  <button class="tile" data-prompt="Mere liye ek short AI video ka idea aur script banao."><span class="ico">🎬</span><strong>AI Video</strong><small>Video ideas & scripts</small></button>
+  <button class="tile" data-prompt="Mujhe ek simple HTML game banane mein guide karo."><span class="ico">🎮</span><strong>Game Maker</strong><small>HTML game projects</small></button>
+  <button class="tile" data-prompt="Mujhe Android app banana sikhाओ, step by step."><span class="ico">📱</span><strong>App Maker</strong><small>Android app guidance</small></button>
+  <button class="tile" data-prompt="Mere liye ek business idea aur uska simple plan banao."><span class="ico">💼</span><strong>Business</strong><small>Ideas & planning</small></button>
+  <button class="tile" data-prompt="Mujhe aaj kuch naya AI skill sikhao."><span class="ico">🧠</span><strong>Learn AI</strong><small>Learn step by step</small></button>
+</div>
+<section class="chatbox">
+  <div class="chathead"><span>✦ DZ AI CHAT</span>
+    <label style="display:flex;align-items:center;gap:6px;font-size:12px">
+      Voice
+      <select id="voiceChoice" style="background:#17130d;color:#f4d58a;border:1px solid #5b4522;border-radius:8px;padding:5px">
+        <option value="female">Female</option><option value="male">Male</option>
+      </select>
+    </label></div>
+  <div class="messages" id="messages"><div class="msg bot">Namaste! Main DZ AI ka demo hoon. Aap type karke ya mic dabakar baat shuru kar sakte hain.</div></div>
+  <div class="controls">
+    <button class="mic" id="mic" title="Speak">🎙️</button>
+    <input id="entry" placeholder="Yahan message likhein..." autocomplete="off">
+    <button class="send" id="send">Send</button>
+  </div>
+</section>
+<p class="note">Demo version: OPEN MY AI BRAIN button ChatGPT ko alag tab mein kholta hai. Is page ka built-in chat abhi sample replies deta hai. Mic feature browser/device support par depend karta hai. Real AI ko directly connect karne ke liye secure backend chahiye; API key ko HTML file mein kabhi paste na karein.</p>
+<footer>© DZ AI • Made for Android</footer>
+</div>
+<script>
+const messages=document.getElementById('messages'),entry=document.getElementById('entry');
+function add(text,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;messages.appendChild(d);messages.scrollTop=messages.scrollHeight}
+function reply(t){
+ const q=t.toLowerCase();
+ if(q.includes('photo'))return 'AI Photo ke liye apna subject, background aur style bataiye. Main aapke liye prompt taiyar kar sakta hoon.';
+ if(q.includes('video'))return 'Video idea: 15–30 second ki short story banayein. Topic aur mood bataiye, main script aur scene prompts bana dunga.';
+ if(q.includes('game'))return 'Game Maker shuru karne ke liye ek simple HTML game choose karein—quiz, car dodge ya tap game. Aap kis type ka game chahte hain?';
+ if(q.includes('app')||q.includes('android'))return 'Android app banane ka pehla step: app ka kaam aur screens plan karna. DZ AI ka ye demo abhi web page hai; baad mein ise APK mein package kiya ja sakta hai.';
+ if(q.includes('business'))return 'Ek beginner-friendly idea: local shops ke liye Canva posters aur social media designs. Pehle 3 sample designs banayein.';
+ return 'Aapka message mil gaya! Ye abhi DZ AI ka demo mode hai. Real AI brain connect hone ke baad main naye sawalon ke jawab generate kar paunga.';
+}
+function send(t){t=(t||entry.value).trim();if(!t)return;add(t,'user');entry.value='';setTimeout(()=>{const answer=reply(t);add(answer,'bot');speak(answer)},250)}
+document.getElementById('send').onclick=()=>send();
+entry.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
+document.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{entry.value=b.dataset.prompt;send()});
+function speak(text){
+ if(!('speechSynthesis' in window))return;
+ const u=new SpeechSynthesisUtterance(text);
+ u.lang='hi-IN';
+ const voices=speechSynthesis.getVoices();
+ const hindi=voices.filter(v=>v.lang&&v.lang.toLowerCase().startsWith('hi'));
+ const choice=document.getElementById('voiceChoice').value;
+ const hints=choice==='female'?['female','woman','lekha','kalpana']:['male','man','hemant'];
+ let selected=hindi.find(v=>hints.some(h=>v.name.toLowerCase().includes(h)));
+ if(!selected && hindi.length) selected=hindi[choice==='female'?0:Math.min(1,hindi.length-1)];
+ if(selected)u.voice=selected;
+ speechSynthesis.cancel();
+ speechSynthesis.speak(u);
+}
+let lastBot='';
+const observer=new MutationObserver(()=>{const b=messages.querySelector('.msg.bot:last-child');if(b&&b.textContent!==lastBot){lastBot=b.textContent}});
+observer.observe(messages,{childList:true});
+document.getElementById('mic').onclick=()=>{
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){add('Is browser mein voice input support nahi hai. Chrome mein try karein ya message type karein.','bot');return}
+ const r=new SR();r.lang='hi-IN';r.interimResults=false;
+ r.onresult=e=>{entry.value=e.results[0][0].transcript;add('Aapne kaha: '+entry.value,'user');send(entry.value)};
+ r.onerror=e=>{
+   const msg = e.error==='not-allowed'
+     ? 'Microphone permission block hai. Chrome site settings mein Microphone ko Allow karein.'
+     : 'Voice input nahi chal paya ('+e.error+'). Chrome mein mic permission aur internet check karein.';
+   add(msg,'bot');
+ };
+ r.onstart=()=>add('Sun raha hoon... ab boliye.','bot');
+ r.start();
+};
+</script>
+</body>
+</html>
